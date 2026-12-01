@@ -1,0 +1,69 @@
+name: Build Jeep Dash for iPad
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - name: Check out viewer source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check preview timing and RTSP targets
+        run: |
+          xcodebuild -version
+          vt_errors="$(xcrun --sdk iphoneos --show-sdk-path)/System/Library/Frameworks/VideoToolbox.framework/Headers/VTErrors.h"
+          test -s "$vt_errors"
+          grep -E 'kVTVideoDecoderMalfunctionErr[[:space:]]*=[[:space:]]*-12911([^0-9]|$)' "$vt_errors"
+          xcrun --sdk macosx clang -std=c99 -Wall -Wextra -Werror \
+            jeep-dash/tests/preview_timing.c -o "$RUNNER_TEMP/preview-timing"
+          "$RUNNER_TEMP/preview-timing"
+          xcrun --sdk macosx clang -fobjc-arc -Wall -Wextra -Werror -framework Foundation \
+            jeep-dash/tests/rtsp_targets.m -o "$RUNNER_TEMP/rtsp-targets"
+          "$RUNNER_TEMP/rtsp-targets"
+
+      - name: Replay synthetic SJ6 video packets
+        run: |
+          xcrun --sdk macosx clang -fobjc-arc -Wall -Werror \
+            -framework Foundation -framework AVFoundation -framework Network -framework VideoToolbox \
+            -framework CoreMedia -framework CoreVideo -framework CoreImage -framework CoreGraphics -framework QuartzCore \
+            jeep-dash/App/SJ6Preview.m jeep-dash/tests/preview_decode.m -o "$RUNNER_TEMP/preview-decode"
+          "$RUNNER_TEMP/preview-decode"
+
+      - name: Build unsigned iPad app
+        run: |
+          xcodebuild -project jeep-dash/JeepDash.xcodeproj -target JeepDash \
+            -configuration Debug -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/jeep-dash-build" build
+
+      - name: Package and verify unsigned IPA
+        run: |
+          app="$RUNNER_TEMP/jeep-dash-build/JeepDash.app"
+          test "$(xcrun lipo -archs "$app/JeepDash")" = arm64
+          test "$(/usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily:0' "$app/Info.plist")" = 2
+          mkdir -p "$RUNNER_TEMP/jeep-dash-package/Payload" "$RUNNER_TEMP/jeep-dash-artifact"
+          ditto "$app" "$RUNNER_TEMP/jeep-dash-package/Payload/JeepDash.app"
+          cd "$RUNNER_TEMP/jeep-dash-package"
+          ditto -c -k --keepParent Payload "$RUNNER_TEMP/jeep-dash-artifact/JeepDash-unsigned.ipa"
+          cd "$RUNNER_TEMP/jeep-dash-artifact"
+          unzip -tq JeepDash-unsigned.ipa
+          unzip -p JeepDash-unsigned.ipa Payload/JeepDash.app/Info.plist | plutil -lint -
+          shasum -a 256 JeepDash-unsigned.ipa > SHA256.txt
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: JeepDash-unsigned
+          path: ${{ runner.temp }}/jeep-dash-artifact/
+          if-no-files-found: error
+          retention-days: 7

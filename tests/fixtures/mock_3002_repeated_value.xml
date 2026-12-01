@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- SIMULATED MOCK FIXTURE ONLY - REPEATED VALUE VARIANT -->
+<Function>
+  <Cmd>3002</Cmd>
+  <Status>0</Status>
+  <Value>3012</Value>
+  <Value>3002</Value>
+  <Value>3017</Value>
+  <Value>not_a_number</Value>
+</Function>

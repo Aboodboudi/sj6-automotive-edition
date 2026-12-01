@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- SIMULATED MOCK FIXTURE ONLY - NOT REAL CAMERA OUTPUT -->
+<Function>
+  <Cmd>3002</Cmd>
+  <Status>0</Status>
+  <List>
+    <Item>2001</Item>
+    <Item>2002</Item>
+    <Item>2003</Item>
+    <Item>2004</Item>
+    <Item>2007</Item>
+    <Item>2014</Item>
+    <Item>2015</Item>
+    <Item>2016</Item>
+    <Item>3001</Item>
+    <Item>3002</Item>
+    <Item>3005</Item>
+    <Item>3006</Item>
+    <Item>3010</Item>
+    <Item>3012</Item>
+    <Item>3014</Item>
+    <Item>3015</Item>
+    <Item>3017</Item>
+    <Item>3018</Item>
+    <Item>3024</Item>
+    <Item>3032</Item>
+    <Item>3033</Item>
+    <Item>3037</Item>
+    <Item>4003</Item>
+    <Item>4004</Item>
+    <Item>9876</Item>
+  </List>
+</Function>

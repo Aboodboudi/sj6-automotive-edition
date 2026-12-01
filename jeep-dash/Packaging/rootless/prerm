@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+case "${1:-}" in
+    remove)
+        if ! /var/jb/usr/bin/uicache -u /var/jb/Applications/JeepDash.app; then
+            printf '%s\n' 'Jeep Dash icon unregistration failed. Package removal can continue.' >&2
+        fi
+        ;;
+esac

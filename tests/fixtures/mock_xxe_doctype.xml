@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE lolz [
+  <!ENTITY lol "lol">
+  <!ENTITY lol2 "&lol;&lol;&lol;&lol;">
+]>
+<Function>
+  <Cmd>3012</Cmd>
+  <Status>0</Status>
+  <String>&lol2;</String>
+</Function>

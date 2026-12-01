@@ -1,0 +1,109 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		CBA000010000000000000001 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = CBA000020000000000000001; };
+		CBA000010000000000000002 /* SJ6Preview.m in Sources */ = {isa = PBXBuildFile; fileRef = CBA000020000000000000002; };
+		CBA000010000000000000003 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA000020000000000000007; };
+		CBA000010000000000000004 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA000020000000000000008; };
+		CBA000010000000000000005 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA000020000000000000009; };
+		CBA000010000000000000006 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA00002000000000000000A; };
+		CBA000010000000000000007 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA00002000000000000000B; };
+		CBA000010000000000000008 /* VideoToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA00002000000000000000C; };
+		CBA000010000000000000009 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA00002000000000000000D; };
+		CBA00001000000000000000A /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBA00002000000000000000E; };
+
+		CBA000020000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		CBA000020000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SJ6Preview.m; sourceTree = "<group>"; };
+		CBA000020000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SJ6Preview.h; sourceTree = "<group>"; };
+		CBA000020000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CBA000020000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JeepDash.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CBA000020000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PreviewTiming.h; sourceTree = "<group>"; };
+		CBA000020000000000000007 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = System/Library/Frameworks/CoreImage.framework; sourceTree = SDKROOT; };
+		CBA000020000000000000008 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		CBA000020000000000000009 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		CBA00002000000000000000A = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		CBA00002000000000000000B = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		CBA00002000000000000000C = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = VideoToolbox.framework; path = System/Library/Frameworks/VideoToolbox.framework; sourceTree = SDKROOT; };
+		CBA00002000000000000000D = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		CBA00002000000000000000E = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+
+		CBA000030000000000000001 = {
+			isa = PBXGroup;
+			children = (CBA000030000000000000002, CBA000030000000000000003, CBA000030000000000000004);
+			sourceTree = "<group>";
+		};
+		CBA000030000000000000002 = {
+			isa = PBXGroup;
+			children = (CBA000020000000000000001, CBA000020000000000000002, CBA000020000000000000003, CBA000020000000000000006, CBA000020000000000000004);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CBA000030000000000000003 = {
+			isa = PBXGroup;
+			children = (CBA00002000000000000000E, CBA000020000000000000007, CBA000020000000000000008, CBA00002000000000000000D, CBA000020000000000000009, CBA00002000000000000000A, CBA00002000000000000000B, CBA00002000000000000000C);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		CBA000030000000000000004 = {isa = PBXGroup; children = (CBA000020000000000000005); name = Products; sourceTree = "<group>"; };
+
+		CBA000040000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (CBA000010000000000000001, CBA000010000000000000002); runOnlyForDeploymentPostprocessing = 0; };
+		CBA000040000000000000002 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (CBA00001000000000000000A, CBA000010000000000000003, CBA000010000000000000004, CBA000010000000000000009, CBA000010000000000000005, CBA000010000000000000006, CBA000010000000000000007, CBA000010000000000000008);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CBA000040000000000000003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		CBA000050000000000000001 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CBA000080000000000000002;
+			buildPhases = (CBA000040000000000000001, CBA000040000000000000002, CBA000040000000000000003);
+			buildRules = ();
+			dependencies = ();
+			name = JeepDash;
+			productName = JeepDash;
+			productReference = CBA000020000000000000005;
+			productType = "com.apple.product-type.application";
+		};
+		CBA000060000000000000001 = {
+			isa = PBXProject;
+			attributes = {LastUpgradeCheck = 1640; };
+			buildConfigurationList = CBA000080000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = CBA000030000000000000001;
+			productRefGroup = CBA000030000000000000004;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (CBA000050000000000000001);
+		};
+		CBA000070000000000000001 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = dwarf; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; };
+			name = Debug;
+		};
+		CBA000070000000000000002 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; };
+			name = Release;
+		};
+		CBA000070000000000000003 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = App/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = local.sj6.jeepdash; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 2; };
+			name = Debug;
+		};
+		CBA000070000000000000004 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = App/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = local.sj6.jeepdash; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 2; };
+			name = Release;
+		};
+		CBA000080000000000000001 = {isa = XCConfigurationList; buildConfigurations = (CBA000070000000000000001, CBA000070000000000000002); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CBA000080000000000000002 = {isa = XCConfigurationList; buildConfigurations = (CBA000070000000000000003, CBA000070000000000000004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = CBA000060000000000000001;
+}

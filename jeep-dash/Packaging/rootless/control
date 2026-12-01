@@ -1,0 +1,8 @@
+Package: local.sj6.jeepdash
+Name: Jeep Dash
+Version: 0.1.7-1
+Architecture: iphoneos-arm64
+Maintainer: Jeep Dash <maintainer@localhost>
+Depends: firmware (>= 17.0), uikittools
+Section: Utilities
+Description: Standalone read-only SJ6 rear camera preview for iPad.

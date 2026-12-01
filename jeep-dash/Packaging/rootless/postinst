@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+case "${1:-}" in
+    configure|abort-remove)
+        /var/jb/usr/bin/uicache -p /var/jb/Applications/JeepDash.app
+        ;;
+esac

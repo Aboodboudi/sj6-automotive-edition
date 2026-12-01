@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- SIMULATED MOCK FIXTURE ONLY - REPEATED CMD VARIANT -->
+<Function>
+  <Cmd>3002</Cmd>
+  <Status>0</Status>
+  <Cmd>2001</Cmd>
+  <Cmd>2016</Cmd>
+  <Cmd>3012</Cmd>
+  <Cmd>3014</Cmd>
+  <Cmd>3014</Cmd>
+</Function>
